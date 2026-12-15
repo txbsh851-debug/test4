@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>簿記学習クイズ - 財務諸表＆仕訳マスター（記述式）</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Noto Sans JP & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', 'Noto Sans JP', sans-serif;
+            background-color: #f3f6f9;
+            color: #1e293b;
+        }
+        /* Custom scrollbar for better aesthetics */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        /* Number input arrow removal for cleaner look */
+        input[type=number]::-webkit-inner-spin-button, 
+        input[type=number]::-webkit-outer-spin-button { 
+            -webkit-appearance: none; 
+            margin: 0; 
+        }
+        input[type=number] {
+            -moz-appearance: textfield;
+        }
+        .t-account-border {
+            border-color: #334155;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="bg-gradient-to-r from-indigo-700 to-blue-600 text-white shadow-md sticky top-0 z-30">
+        <div class="max-w-5xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center space-x-3">
+                <div class="bg-white/20 p-2 rounded-lg backdrop-blur-sm">
+                    <i class="fa-solid fa-pen-to-square text-xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-lg sm:text-xl font-bold tracking-tight">簿記マスター Webクイズ（記述式）</h1>
+                    <p class="text-xs text-indigo-100">財務諸表の構造と基本仕訳の演習問題</p>
+                </div>
+            </div>
+            <div class="flex items-center space-x-2">
+                <button onclick="resetQuiz()" class="bg-white/15 hover:bg-white/25 text-white text-xs sm:text-sm font-medium py-2 px-3 rounded-lg transition flex items-center gap-1.5 border border-white/20">
+                    <i class="fa-solid fa-rotate-right"></i>
+                    <span>リセット</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow max-w-5xl w-full mx-auto px-4 py-6 sm:py-8 space-y-8">
+
+        <!-- Score Banner (Hidden initially, shown after grading) -->
+        <div id="score-banner" class="hidden bg-white rounded-2xl shadow-lg border-2 border-indigo-500 p-6 transition-all duration-500 transform">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+                <div class="flex items-center space-x-4">
+                    <div id="score-badge" class="w-16 h-16 rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center text-2xl font-bold shrink-0">
+                        <i class="fa-solid fa-award"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-slate-800" id="score-title">採点結果</h2>
+                        <p class="text-slate-600 text-sm sm:text-base mt-1" id="score-message">お疲れ様でした！各問題の解説を確認しましょう。</p>
+                    </div>
+                </div>
+                <div class="text-center md:text-right bg-slate-50 px-6 py-3 rounded-xl border border-slate-200 w-full md:w-auto">
+                    <div class="text-xs text-slate-500 font-semibold uppercase tracking-wider">総合スコア</div>
+                    <div class="text-3xl sm:text-4xl font-extrabold text-indigo-600">
+                        <span id="score-value">0</span> <span class="text-lg font-medium text-slate-500">/ 11 問正解</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PART 1: Financial Statements Fill-in-the-Blanks -->
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+            <div class="bg-slate-800 text-white px-6 py-4 flex items-center justify-between">
+                <div class="flex items-center space-x-2">
+                    <span class="bg-indigo-500 text-white text-xs font-bold px-2.5 py-1 rounded-md">第1部</span>
+                    <h2 class="text-base sm:text-lg font-bold">財務諸表の穴埋め問題（全5問）</h2>
+                </div>
+                <span class="text-xs text-slate-300 hidden sm:inline">適切な言葉を直接入力してください</span>
+            </div>
+
+            <div class="p-6 space-y-8">
+                <p class="text-sm text-slate-600">次の①〜⑤に当てはまる最も適切な言葉をそれぞれ記述しなさい。</p>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <!-- Balance Sheet (貸借対照表) -->
+                    <div class="flex flex-col">
+                        <div class="text-center font-bold text-lg text-slate-800 mb-2 flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-scale-balanced text-indigo-600"></i>
+                            <span>貸借対照表</span>
+                        </div>
+                        <div class="border-2 t-account-border rounded-xl overflow-hidden flex-grow grid grid-cols-2 bg-slate-50 shadow-inner min-h-[220px]">
+                            <!-- Left Side (Debit): ① -->
+                            <div class="border-r-2 t-account-border p-4 flex flex-col items-center justify-center bg-blue-50/40 relative">
+                                <span class="absolute top-2 left-2 text-xs font-bold text-slate-400">借方（左側）</span>
+                                <div class="w-full max-w-[180px] space-y-2 text-center">
+                                    <label for="q1-1" class="block text-sm font-bold text-indigo-700">①</label>
+                                    <input type="text" id="q1-1" placeholder="ここに入力" class="w-full bg-white border-2 border-slate-300 rounded-lg px-3 py-2 text-center font-bold text-slate-700 focus:outline-none focus:border-indigo-500 transition shadow-sm">
+                                    <div id="fb-q1-1" class="text-xs font-bold hidden"></div>
+                                </div>
+                            </div>
+
+                            <!-- Right Side (Credit): ② & 純資産 -->
+                            <div class="flex flex-col">
+                                <!-- Top Right: ② -->
+                                <div class="border-b-2 t-account-border p-4 flex-1 flex flex-col items-center justify-center bg-rose-50/40 relative">
+                                    <span class="absolute top-2 right-2 text-xs font-bold text-slate-400">貸方（右側）</span>
+                                    <div class="w-full max-w-[180px] space-y-2 text-center">
+                                        <label for="q1-2" class="block text-sm font-bold text-indigo-700">②</label>
+                                        <input type="text" id="q1-2" placeholder="ここに入力" class="w-full bg-white border-2 border-slate-300 rounded-lg px-3 py-2 text-center font-bold text-slate-700 focus:outline-none focus:border-indigo-500 transition shadow-sm">
+                                        <div id="fb-q1-2" class="text-xs font-bold hidden"></div>
+                                    </div>
+                                </div>
+                                <!-- Bottom Right: Fixed '純資産' -->
+                                <div class="p-4 h-24 flex items-center justify-center bg-slate-100">
+                                    <span class="font-bold text-slate-700 text-base tracking-widest">純資産</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Income Statement (損益計算書) -->
+                    <div class="flex flex-col">
+                        <div class="text-center font-bold text-lg text-slate-800 mb-2 flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-chart-line text-emerald-600"></i>
+                            <span>損益計算書</span>
+                        </div>
+                        <div class="border-2 t-account-border rounded-xl overflow-hidden flex-grow grid grid-cols-2 bg-slate-50 shadow-inner min-h-[220px]">
+                            <!-- Left Side (Debit): ③ & ⑤ -->
+                            <div class="border-r-2 t-account-border flex flex-col">
+                                <!-- Top Left: ③ -->
+                                <div class="border-b-2 border-dashed border-slate-300 p-4 flex-1 flex flex-col items-center justify-center bg-amber-50/40 relative">
+                                    <span class="absolute top-2 left-2 text-xs font-bold text-slate-400">借方（左側）</span>
+                                    <div class="w-full max-w-[180px] space-y-2 text-center">
+                                        <label for="q1-3" class="block text-sm font-bold text-indigo-700">③</label>
+                                        <input type="text" id="q1-3" placeholder="ここに入力" class="w-full bg-white border-2 border-slate-300 rounded-lg px-3 py-2 text-center font-bold text-slate-700 focus:outline-none focus:border-indigo-500 transition shadow-sm">
+                                        <div id="fb-q1-3" class="text-xs font-bold hidden"></div>
+                                    </div>
+                                </div>
+                                <!-- Bottom Left: ⑤ -->
+                                <div class="p-4 h-28 flex flex-col items-center justify-center bg-emerald-50/50">
+                                    <div class="w-full max-w-[180px] space-y-1 text-center">
+                                        <label for="q1-5" class="block text-sm font-bold text-indigo-700">⑤</label>
+                                        <input type="text" id="q1-5" placeholder="ここに入力" class="w-full bg-white border-2 border-slate-300 rounded-lg px-3 py-2 text-center font-bold text-slate-700 focus:outline-none focus:border-indigo-500 transition shadow-sm">
+                                        <div id="fb-q1-5" class="text-xs font-bold hidden"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Right Side (Credit): ④ -->
+                            <div class="p-4 flex flex-col items-center justify-center bg-teal-50/40 relative">
+                                <span class="absolute top-2 right-2 text-xs font-bold text-slate-400">貸方（右側）</span>
+                                <div class="w-full max-w-[180px] space-y-2 text-center">
+                                    <label for="q1-4" class="block text-sm font-bold text-indigo-700">④</label>
+                                    <input type="text" id="q1-4" placeholder="ここに入力" class="w-full bg-white border-2 border-slate-300 rounded-lg px-3 py-2 text-center font-bold text-slate-700 focus:outline-none focus:border-indigo-500 transition shadow-sm">
+                                    <div id="fb-q1-4" class="text-xs font-bold hidden"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Part 1 Explanation Box (Hidden until graded) -->
+                <div id="part1-explanation" class="hidden bg-indigo-50/80 border border-indigo-200 rounded-xl p-4 text-sm text-slate-700 space-y-2">
+                    <div class="font-bold text-indigo-900 flex items-center gap-1.5">
+                        <i class="fa-solid fa-lightbulb text-amber-500"></i>
+                        <span>第1部の解説</span>
+                    </div>
+                    <ul class="list-disc list-inside space-y-1 text-xs sm:text-sm">
+                        <li><strong>貸借対照表（B/S）</strong>：一定時点の財政状態を表します。左側（借方）に<strong>① 資産</strong>、右側（貸方）の上部に<strong>② 負債</strong>、下部に<strong>純資産</strong>を記載します。</li>
+                        <li><strong>損益計算書（P/L）</strong>：一定期間の経営成績を表します。左側（借方）に<strong>③ 費用</strong>、右側（貸方）に<strong>④ 収益</strong>を記載し、収益が費用を上回った差額（利益）を左側の下部に<strong>⑤ 当期純利益</strong>として記載します。</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- PART 2: Journal Entries -->
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+            <div class="bg-slate-800 text-white px-6 py-4 flex items-center justify-between">
+                <div class="flex items-center space-x-2">
+                    <span class="bg-emerald-500 text-white text-xs font-bold px-2.5 py-1 rounded-md">第2部</span>
+                    <h2 class="text-base sm:text-lg font-bold">仕訳問題（全6問）</h2>
+                </div>
+                <span class="text-xs text-slate-300 hidden sm:inline">勘定科目を記述し、金額（半角数字）を入力してください</span>
+            </div>
+
+            <div class="p-4 sm:p-6 space-y-6" id="journal-questions-container">
+                <!-- Questions will be dynamically rendered here by JS -->
+            </div>
+        </section>
+
+        <!-- Action Buttons -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2 pb-10">
+            <button id="grade-btn" onclick="gradeQuiz()" class="w-full sm:w-auto bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white font-bold text-lg py-4 px-10 rounded-xl shadow-lg shadow-indigo-200 transition transform hover:-translate-y-0.5 flex items-center justify-center gap-2">
+                <i class="fa-solid fa-check-double"></i>
+                <span>採点する</span>
+            </button>
+            <button onclick="resetQuiz()" class="w-full sm:w-auto bg-white hover:bg-slate-100 text-slate-700 font-bold text-base py-4 px-8 rounded-xl border border-slate-300 shadow-sm transition flex items-center justify-center gap-2">
+                <i class="fa-solid fa-rotate-left"></i>
+                <span>もう一度挑戦する</span>
+            </button>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-800 text-slate-400 text-center py-4 text-xs">
+        <p>© 簿記学習クイズアプリ - 実践的な記述式トレーニング</p>
+    </footer>
+
+    <!-- Custom Notification Modal -->
+    <div id="toast-notification" class="fixed bottom-5 right-5 bg-slate-800 text-white px-4 py-3 rounded-xl shadow-xl transform translate-y-20 opacity-0 transition-all duration-300 z-50 flex items-center gap-2 text-sm">
+        <i class="fa-solid fa-circle-info text-indigo-400"></i>
+        <span id="toast-message">メッセージ</span>
+    </div>
+
+    <script>
+        // ==========================================
+        // 1. データ定義（問題データ）
+        // ==========================================
+
+        // 第1部の正解データ
+        const PART1_ANSWERS = {
+            "q1-1": "資産",
+            "q1-2": "負債",
+            "q1-3": "費用",
+            "q1-4": "収益",
+            "q1-5": "当期純利益"
+        };
+
+        // 第2部の仕訳問題データ
+        // validAccounts: 柔軟な正誤判定を行うため、許容される勘定科目の配列を指定
+        const JOURNAL_QUESTIONS = [
+            {
+                id: 1,
+                text: "商品10,000円を現金で販売した。",
+                initialRows: 1,
+                debit: [
+                    { validAccounts: ["現金"], amount: 10000 }
+                ],
+                credit: [
+                    { validAccounts: ["売上"], amount: 10000 }
+                ],
+                sampleAnswer: "（借方）現金 10,000円 ／ （貸方）売上 10,000円",
+                explanation: "商品を販売したときは収益である「売上」を貸方に記入し、代金として現金を受け取ったため資産の増加として「現金」を借方に記入します。"
+            },
+            {
+                id: 2,
+                text: "掛で材料を5,000円仕入れた。",
+                initialRows: 1,
+                debit: [
+                    { validAccounts: ["仕入", "材料"], amount: 5000 }
+                ],
+                credit: [
+                    { validAccounts: ["買掛金"], amount: 5000 }
+                ],
+                sampleAnswer: "（借方）仕入（または材料） 5,000円 ／ （貸方）買掛金 5,000円",
+                explanation: "三分法（商業簿記）では「仕入」、工業簿記では「材料」を借方に記入します。代金を「掛（あとで支払う約束）」としたため、負債の増加として「買掛金」を貸方に記入します。"
+            },
+            {
+                id: 3,
+                text: "給料7,000円を普通預金から支払った。なお、社会保険料2,000円、源泉所得税1,000円を控除した後の金額である。",
+                initialRows: 3,
+                debit: [
+                    { validAccounts: ["給料"], amount: 10000 }
+                ],
+                credit: [
+                    { validAccounts: ["普通預金"], amount: 7000 },
+                    { validAccounts: ["社会保険料預り金", "預り金"], amount: 2000 },
+                    { validAccounts: ["所得税預り金", "預り金"], amount: 1000 }
+                ],
+                sampleAnswer: "（借方）給料 10,000円 ／ （貸方）普通預金 7,000円、社会保険料預り金 2,000円、所得税預り金 1,000円（※「預り金」での処理も正解）",
+                explanation: "会社が負担する給料の総額は、手取り7,000円＋社会保険料2,000円＋源泉所得税1,000円＝10,000円です。従業員から天引き（控除）した社会保険料と源泉所得税は、後日会社が納付するため「預り金（社会保険料預り金・所得税預り金）」として負債（貸方）に計上します。"
+            },
+            {
+                id: 4,
+                text: "社会保険料8,000円が普通預金から引落された。なお、このうち、個人負担分は3,800円、残金は会社負担分である。",
+                initialRows: 2,
+                debit: [
+                    { validAccounts: ["社会保険料預り金", "預り金"], amount: 3800 },
+                    { validAccounts: ["法定福利費"], amount: 4200 }
+                ],
+                credit: [
+                    { validAccounts: ["普通預金"], amount: 8000 }
+                ],
+                sampleAnswer: "（借方）社会保険料預り金（または預り金） 3,800円、法定福利費 4,200円 ／ （貸方）普通預金 8,000円",
+                explanation: "従業員（個人）負担分3,800円は、給料支給時に預かっていた「社会保険料預り金（預り金）」の減少として借方に記入します。残額の会社負担分（8,000円 − 3,800円 ＝ 4,200円）は、会社の費用である「法定福利費」として借方に記入します。"
+            },
+            {
+                id: 5,
+                text: "長期借入金3,000円を利息500円とともに当座預金より返済した。",
+                initialRows: 2,
+                debit: [
+                    { validAccounts: ["長期借入金"], amount: 3000 },
+                    { validAccounts: ["支払利息"], amount: 500 }
+                ],
+                credit: [
+                    { validAccounts: ["当座預金"], amount: 3500 }
+                ],
+                sampleAnswer: "（借方）長期借入金 3,000円、支払利息 500円 ／ （貸方）当座預金 3,500円",
+                explanation: "借入金を返済したため負債の減少として「長期借入金」3,000円を借方に、あわせて支払った利息は費用の発生として「支払利息」500円を借方に記入します。合計3,500円が当座預金から減少します。"
+            },
+            {
+                id: 6,
+                text: "売掛金が普通預金口座に8,500円入金となった。なお、銀行手数料500円が当方負担として差引かれている。",
+                initialRows: 2,
+                debit: [
+                    { validAccounts: ["普通預金"], amount: 8500 },
+                    { validAccounts: ["支払手数料"], amount: 500 }
+                ],
+                credit: [
+                    { validAccounts: ["売掛金"], amount: 9000 }
+                ],
+                sampleAnswer: "（借方）普通預金 8,500円、支払手数料 500円 ／ （貸方）売掛金 9,000円",
+                explanation: "回収された売掛金の総額は、入金額8,500円＋振込手数料500円＝9,000円です。当方負担の振込手数料は「支払手数料」（費用）として借方に記入し、資産である「売掛金」9,000円を貸方で減少させます。"
+            }
+        ];
+
+        // ==========================================
+        // 2. UI描画・行操作ロジック
+        // ==========================================
+
+        /**
+         * 1行分の仕訳入力セル（勘定科目テキスト入力＋金額＋削除ボタン）を生成する
+         */
+        function createEntryRowHTML(qId, side) {
+            return `
+                <div class="entry-row flex items-center gap-1.5 mb-2 animate-fadeIn">
+                    <input type="text" placeholder="勘定科目を入力" class="account-input flex-1 min-w-0 bg-white border border-slate-300 rounded-lg px-2.5 py-2 text-xs sm:text-sm text-slate-700 font-medium focus:outline-none focus:border-indigo-500 transition">
+                    <div class="relative w-28 sm:w-32 shrink-0">
+                        <input type="number" min="0" step="1" placeholder="金額" class="amount-input w-full bg-white border border-slate-300 rounded-lg pl-2 pr-6 py-2 text-right text-xs sm:text-sm font-mono font-semibold text-slate-800 focus:outline-none focus:border-indigo-500 transition">
+                        <span class="absolute right-2 top-1/2 -translate-y-1/2 text-xs text-slate-400 pointer-events-none">円</span>
+                    </div>
+                    <button type="button" onclick="removeEntryRow(this, ${qId}, '${side}')" title="この行を削除" class="text-slate-400 hover:text-rose-500 p-1.5 rounded-lg hover:bg-rose-50 transition shrink-0">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            `;
+        }
+
+        /**
+         * 第2部の全仕訳問題を画面にレンダリングする
+         */
+        function renderJournalQuestions() {
+            const container = document.getElementById('journal-questions-container');
+            container.innerHTML = '';
+
+            JOURNAL_QUESTIONS.forEach((q) => {
+                let initialDebitRows = '';
+                let initialCreditRows = '';
+                for (let i = 0; i < q.initialRows; i++) {
+                    initialDebitRows += createEntryRowHTML(q.id, 'debit');
+                    initialCreditRows += createEntryRowHTML(q.id, 'credit');
+                }
+
+                const cardHTML = `
+                    <div id="j-card-${q.id}" class="border-2 border-slate-200 rounded-xl p-4 sm:p-5 bg-slate-50/50 transition-colors duration-300">
+                        <!-- Question Header -->
+                        <div class="flex items-start justify-between gap-3 mb-4">
+                            <div class="flex items-start gap-2.5">
+                                <span class="bg-slate-800 text-white text-xs font-bold px-2.5 py-1 rounded-md shrink-0 mt-0.5">問 ${q.id}</span>
+                                <p class="font-bold text-slate-800 text-sm sm:text-base leading-relaxed">${q.text}</p>
+                            </div>
+                            <span id="j-status-${q.id}" class="hidden shrink-0 text-xs font-bold px-3 py-1 rounded-full"></span>
+                        </div>
+
+                        <!-- Journal Entry Table Grid (Debit vs Credit) -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 bg-white p-3 sm:p-4 rounded-xl border border-slate-200 shadow-sm">
+                            <!-- Debit Side (借方) -->
+                            <div class="flex flex-col justify-between md:border-r md:border-slate-200 md:pr-4">
+                                <div>
+                                    <div class="flex items-center justify-between border-b border-slate-200 pb-1.5 mb-2.5">
+                                        <span class="text-xs font-bold text-blue-700 bg-blue-50 px-2 py-0.5 rounded">借方（左側）</span>
+                                        <span class="text-xs text-slate-400">勘定科目 / 金額</span>
+                                    </div>
+                                    <div id="debit-rows-${q.id}" class="space-y-1">
+                                        ${initialDebitRows}
+                                    </div>
+                                </div>
+                                <button type="button" onclick="addEntryRow(${q.id}, 'debit')" class="mt-2 w-full py-1.5 border border-dashed border-slate-300 hover:border-indigo-400 hover:bg-indigo-50/50 text-slate-500 hover:text-indigo-600 rounded-lg text-xs font-medium transition flex items-center justify-center gap-1">
+                                    <i class="fa-solid fa-plus"></i> 借方の行を追加
+                                </button>
+                            </div>
+
+                            <!-- Credit Side (貸方) -->
+                            <div class="flex flex-col justify-between pt-3 md:pt-0 border-t md:border-t-0 border-slate-200">
+                                <div>
+                                    <div class="flex items-center justify-between border-b border-slate-200 pb-1.5 mb-2.5">
+                                        <span class="text-xs font-bold text-rose-700 bg-rose-50 px-2 py-0.5 rounded">貸方（右側）</span>
+                                        <span class="text-xs text-slate-400">勘定科目 / 金額</span>
+                                    </div>
+                                    <div id="credit-rows-${q.id}" class="space-y-1">
+                                        ${initialCreditRows}
+                                    </div>
+                                </div>
+                                <button type="button" onclick="addEntryRow(${q.id}, 'credit')" class="mt-2 w-full py-1.5 border border-dashed border-slate-300 hover:border-indigo-400 hover:bg-indigo-50/50 text-slate-500 hover:text-indigo-600 rounded-lg text-xs font-medium transition flex items-center justify-center gap-1">
+                                    <i class="fa-solid fa-plus"></i> 貸方の行を追加
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Explanation & Answer Box (Hidden until graded) -->
+                        <div id="j-exp-${q.id}" class="hidden mt-4 rounded-xl p-4 text-xs sm:text-sm space-y-2 border">
+                            <div class="font-bold flex items-center gap-1.5" id="j-exp-title-${q.id}"></div>
+                            <div class="bg-white/80 p-2.5 rounded-lg border border-slate-200/80 font-medium text-slate-800">
+                                <span class="text-xs font-bold text-slate-500 block mb-0.5">【正解例】</span>
+                                ${q.sampleAnswer}
+                            </div>
+                            <p class="text-slate-700 leading-relaxed">${q.explanation}</p>
+                        </div>
+                    </div>
+                `;
+                container.insertAdjacentHTML('beforeend', cardHTML);
+            });
+        }
+
+        /**
+         * 仕訳行を追加する
+         */
+        function addEntryRow(qId, side) {
+            const container = document.getElementById(`${side}-rows-${qId}`);
+            if (container.children.length >= 6) {
+                showToast("行数は最大6行まで追加できます。");
+                return;
+            }
+            container.insertAdjacentHTML('beforeend', createEntryRowHTML(qId, side));
+        }
+
+        /**
+         * 仕訳行を削除する（最低1行は残す）
+         */
+        function removeEntryRow(btnElement, qId, side) {
+            const container = document.getElementById(`${side}-rows-${qId}`);
+            if (container.children.length <= 1) {
+                // 1行しかない場合は値をクリアする
+                const row = btnElement.closest('.entry-row');
+                row.querySelector('.account-input').value = "";
+                row.querySelector('.amount-input').value = "";
+                showToast("入力内容をクリアしました（最低1行は必要です）。");
+                return;
+            }
+            const row = btnElement.closest('.entry-row');
+            row.remove();
+        }
+
+        // ==========================================
+        // 3. 採点ロジック（複合仕訳・順不同・別解対応）
+        // ==========================================
+
+        /**
+         * ユーザーの入力行と正解配列が一致するかを判定する（順不同・同じ勘定科目の合算にも対応）
+         */
+        function checkSideMatch(userEntries, expectedEntries) {
+            // 空の行（科目未入力かつ金額未入力または0）を除外
+            const filteredUser = userEntries.filter(e => e.account !== "" || e.amount > 0);
+
+            // 有効な入力がない、または途中で不完全な行がある場合は不正解
+            if (filteredUser.length === 0) return false;
+            for (const entry of filteredUser) {
+                if (entry.account === "" || isNaN(entry.amount) || entry.amount <= 0) {
+                    return false;
+                }
+            }
+
+            // 同じ勘定科目が複数行に分かれて入力された場合に合算する
+            const aggregatedUser = [];
+            filteredUser.forEach(item => {
+                const existing = aggregatedUser.find(x => x.account === item.account);
+                if (existing) {
+                    existing.amount += item.amount;
+                } else {
+                    aggregatedUser.push({ account: item.account, amount: item.amount });
+                }
+            });
+
+            // 要素数が一致しなければ不正解
+            if (aggregatedUser.length !== expectedEntries.length) {
+                return false;
+            }
+
+            // バックトラッキング（順不同マッチング）で1対1対応を確認
+            const used = new Array(aggregatedUser.length).fill(false);
+
+            function backtrack(expIdx) {
+                if (expIdx === expectedEntries.length) return true;
+                const exp = expectedEntries[expIdx];
+
+                for (let i = 0; i < aggregatedUser.length; i++) {
+                    if (!used[i]) {
+                        const usr = aggregatedUser[i];
+                        if (exp.validAccounts.includes(usr.account) && usr.amount === exp.amount) {
+                            used[i] = true;
+                            if (backtrack(expIdx + 1)) return true;
+                            used[i] = false;
+                        }
+                    }
+                }
+                return false;
+            }
+
+            return backtrack(0);
+        }
+
+        /**
+         * クイズ全体の採点を実行する
+         */
+        function gradeQuiz() {
+            let totalScore = 0;
+
+            // --- 第1部の採点 ---
+            Object.keys(PART1_ANSWERS).forEach(id => {
+                const inputEl = document.getElementById(id);
+                const fbEl = document.getElementById(`fb-${id}`);
+                const correctVal = PART1_ANSWERS[id];
+                // 前後の空白を削除して判定
+                const userVal = inputEl.value.trim();
+
+                fbEl.classList.remove('hidden', 'text-emerald-600', 'text-rose-600');
+                inputEl.classList.remove('border-slate-300', 'border-emerald-500', 'border-rose-500', 'bg-emerald-50', 'bg-rose-50');
+
+                if (userVal === correctVal) {
+                    totalScore++;
+                    inputEl.classList.add('border-emerald-500', 'bg-emerald-50');
+                    fbEl.innerHTML = `<i class="fa-solid fa-circle-check"></i> 正解！`;
+                    fbEl.classList.add('text-emerald-600');
+                } else {
+                    inputEl.classList.add('border-rose-500', 'bg-rose-50');
+                    fbEl.innerHTML = `<i class="fa-solid fa-circle-xmark"></i> 正解: ${correctVal}`;
+                    fbEl.classList.add('text-rose-600');
+                }
+            });
+
+            // 第1部の解説を表示
+            document.getElementById('part1-explanation').classList.remove('hidden');
+
+            // --- 第2部の採点 ---
+            JOURNAL_QUESTIONS.forEach(q => {
+                const debitContainer = document.getElementById(`debit-rows-${q.id}`);
+                const creditContainer = document.getElementById(`credit-rows-${q.id}`);
+
+                const userDebit = Array.from(debitContainer.querySelectorAll('.entry-row')).map(row => ({
+                    account: row.querySelector('.account-input').value.trim(),
+                    amount: parseInt(row.querySelector('.amount-input').value, 10) || 0
+                }));
+
+                const userCredit = Array.from(creditContainer.querySelectorAll('.entry-row')).map(row => ({
+                    account: row.querySelector('.account-input').value.trim(),
+                    amount: parseInt(row.querySelector('.amount-input').value, 10) || 0
+                }));
+
+                const isDebitOk = checkSideMatch(userDebit, q.debit);
+                const isCreditOk = checkSideMatch(userCredit, q.credit);
+                const isCorrect = isDebitOk && isCreditOk;
+
+                const cardEl = document.getElementById(`j-card-${q.id}`);
+                const statusEl = document.getElementById(`j-status-${q.id}`);
+                const expEl = document.getElementById(`j-exp-${q.id}`);
+                const expTitleEl = document.getElementById(`j-exp-title-${q.id}`);
+
+                // クラスリセット
+                cardEl.classList.remove('border-slate-200', 'border-emerald-400', 'border-rose-400', 'bg-slate-50/50', 'bg-emerald-50/20', 'bg-rose-50/20');
+                statusEl.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-800', 'bg-rose-100', 'text-rose-800');
+                expEl.classList.remove('hidden', 'bg-emerald-50/70', 'border-emerald-200', 'bg-rose-50/70', 'border-rose-200');
+
+                if (isCorrect) {
+                    totalScore++;
+                    cardEl.classList.add('border-emerald-400', 'bg-emerald-50/20');
+                    statusEl.classList.add('bg-emerald-100', 'text-emerald-800');
+                    statusEl.innerHTML = `<i class="fa-solid fa-check mr-1"></i>正解`;
+                    expEl.classList.add('bg-emerald-50/70', 'border-emerald-200');
+                    expTitleEl.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-600"></i> <span class="text-emerald-800">素晴らしい！正解です</span>`;
+                } else {
+                    cardEl.classList.add('border-rose-400', 'bg-rose-50/20');
+                    statusEl.classList.add('bg-rose-100', 'text-rose-800');
+                    statusEl.innerHTML = `<i class="fa-solid fa-xmark mr-1"></i>不正解`;
+                    expEl.classList.add('bg-rose-50/70', 'border-rose-200');
+                    
+                    let hint = "";
+                    if (!isDebitOk && isCreditOk) hint = "（借方に誤りがあります）";
+                    else if (isDebitOk && !isCreditOk) hint = "（貸方に誤りがあります）";
+                    
+                    expTitleEl.innerHTML = `<i class="fa-solid fa-circle-xmark text-rose-600"></i> <span class="text-rose-800">惜しい！不正解です ${hint}</span>`;
+                }
+            });
+
+            // --- スコアバナーの更新と表示 ---
+            const banner = document.getElementById('score-banner');
+            const scoreValEl = document.getElementById('score-value');
+            const scoreTitleEl = document.getElementById('score-title');
+            const scoreMsgEl = document.getElementById('score-message');
+            const scoreBadgeEl = document.getElementById('score-badge');
+
+            scoreValEl.textContent = totalScore;
+            banner.classList.remove('hidden');
+
+            if (totalScore === 11) {
+                scoreTitleEl.textContent = "パーフェクト達成！満点合格です！";
+                scoreMsgEl.textContent = "財務諸表の構造も基本仕訳も完璧にマスターしています。素晴らしい成績です！";
+                scoreBadgeEl.className = "w-16 h-16 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center text-3xl font-bold shrink-0";
+                scoreBadgeEl.innerHTML = `<i class="fa-solid fa-crown"></i>`;
+            } else if (totalScore >= 8) {
+                scoreTitleEl.textContent = "合格ライン突破！よくできました！";
+                scoreMsgEl.textContent = "あと少しで満点です。間違えた箇所の解説を確認して知識を定着させましょう。";
+                scoreBadgeEl.className = "w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-2xl font-bold shrink-0";
+                scoreBadgeEl.innerHTML = `<i class="fa-solid fa-thumbs-up"></i>`;
+            } else {
+                scoreTitleEl.textContent = "採点完了！復習して再挑戦しよう";
+                scoreMsgEl.textContent = "仕訳の借方・貸方のルールや金額の計算を解説で確認して、もう一度挑戦してみましょう！";
+                scoreBadgeEl.className = "w-16 h-16 rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center text-2xl font-bold shrink-0";
+                scoreBadgeEl.innerHTML = `<i class="fa-solid fa-book-open"></i>`;
+            }
+
+            // ページ上部へスムーズにスクロール
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            showToast(`採点が完了しました！（${totalScore} / 11問正解）`);
+        }
+
+        /**
+         * クイズを初期状態にリセットする
+         */
+        function resetQuiz() {
+            // スコアバナーを隠す
+            document.getElementById('score-banner').classList.add('hidden');
+
+            // 第1部のリセット
+            Object.keys(PART1_ANSWERS).forEach(id => {
+                const inputEl = document.getElementById(id);
+                const fbEl = document.getElementById(`fb-${id}`);
+                inputEl.value = "";
+                inputEl.classList.remove('border-emerald-500', 'border-rose-500', 'bg-emerald-50', 'bg-rose-50');
+                inputEl.classList.add('border-slate-300');
+                fbEl.classList.add('hidden');
+            });
+            document.getElementById('part1-explanation').classList.add('hidden');
+
+            // 第2部の再描画
+            renderJournalQuestions();
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            showToast("クイズをリセットしました。");
+        }
+
+        /**
+         * トースト通知を表示する
+         */
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById('toast-notification');
+            const msgEl = document.getElementById('toast-message');
+            msgEl.textContent = message;
+
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        // 初期表示時のレンダリング
+        window.addEventListener('DOMContentLoaded', () => {
+            renderJournalQuestions();
+        });
+    </script>
+</body>
+</html>
